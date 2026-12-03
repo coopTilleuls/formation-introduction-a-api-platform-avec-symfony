@@ -8,6 +8,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use App\State\CompanyOwnerProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -20,7 +21,7 @@ use Symfony\Component\Serializer\Attribute\Groups;
     security: "is_granted('ROLE_USER')",
     operations: [
         new GetCollection(),
-        new Post(),
+        new Post(processor: CompanyOwnerProcessor::class),
         new Get(security: "object.owner == user.getUserIdentifier()"),
         new Patch(security: "object.owner == user.getUserIdentifier()"),
         new Delete(security: "is_granted('ROLE_ADMIN')"),
@@ -47,7 +48,7 @@ class Company
 
     // L'e-mail du propriétaire
     #[ORM\Column(length: 180, nullable: true)]
-    #[Groups(['company:read', 'company:write'])]
+    #[Groups(['company:read'])]
     public ?string $owner = null;
 
     public function __construct()
