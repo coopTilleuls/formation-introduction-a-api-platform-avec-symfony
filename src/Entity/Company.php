@@ -35,6 +35,18 @@ use Symfony\Component\Serializer\Attribute\Groups;
         new Delete(security: "is_granted('ROLE_ADMIN')"),
     ],
 )]
+#[ApiResource(
+    shortName: 'AdminCompany',
+    normalizationContext: ['groups' => ['company:read']],
+    security: "is_granted('ROLE_ADMIN')",
+    operations: [
+        new GetCollection(
+            uriTemplate: '/admin/companies',
+            itemUriTemplate: '/admin/companies/{id}',
+        ),
+        new Get(uriTemplate: '/admin/companies/{id}'),
+    ],
+)]
 class Company
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]

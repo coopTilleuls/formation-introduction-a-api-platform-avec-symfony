@@ -55,6 +55,109 @@ paths:
             minLength: 3
           style: form
           explode: true
+  /admin/companies:
+    get:
+      operationId: api_admincompanies_get_collection
+      tags:
+        - AdminCompany
+      responses:
+        '200':
+          description: 'AdminCompany collection'
+          content:
+            application/ld+json:
+              schema:
+                type: object
+                description: 'AdminCompany.jsonld-company.read collection.'
+                allOf:
+                  - { $ref: '#/components/schemas/HydraCollectionBaseSchema' }
+                  - { type: object, required: [member], properties: { member: { type: array, items: { $ref: '#/components/schemas/AdminCompany.jsonld-company.read' } } } }
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/AdminCompany-company.read'
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Retrieves the collection of AdminCompany resources.'
+      description: 'Retrieves the collection of AdminCompany resources.'
+      parameters:
+        -
+          name: page
+          in: query
+          description: 'The collection page number'
+          required: false
+          deprecated: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+          style: form
+          explode: true
+  '/admin/companies/{id}':
+    get:
+      operationId: api_admincompanies_id_get
+      tags:
+        - AdminCompany
+      responses:
+        '200':
+          description: 'AdminCompany resource'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/AdminCompany.jsonld-company.read'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdminCompany-company.read'
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+        '404':
+          description: 'Not found'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Retrieves a AdminCompany resource.'
+      description: 'Retrieves a AdminCompany resource.'
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'AdminCompany identifier'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
   /companies:
     get:
       operationId: api_companies_get_collection
@@ -913,6 +1016,62 @@ components:
               type: string
             city:
               type: string
+    AdminCompany-company.read:
+      type: object
+      properties:
+        id:
+          readOnly: true
+          type: integer
+        name:
+          maxLength: 255
+          type: string
+        vatId:
+          maxLength: 20
+          type: string
+        addresses:
+          readOnly: true
+          type: string
+          format: iri-reference
+          example: 'https://example.com/'
+        owner:
+          maxLength: 180
+          type:
+            - string
+            - 'null'
+      required:
+        - name
+        - vatId
+        - addresses
+    AdminCompany.jsonld-company.read:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          properties:
+            id:
+              readOnly: true
+              type: integer
+            name:
+              maxLength: 255
+              type: string
+            vatId:
+              maxLength: 20
+              type: string
+            addresses:
+              readOnly: true
+              type: string
+              format: iri-reference
+              example: 'https://example.com/'
+            owner:
+              maxLength: 180
+              type:
+                - string
+                - 'null'
+          required:
+            - name
+            - vatId
+            - addresses
     Company-company.read:
       type: object
       properties:
@@ -1452,6 +1611,9 @@ tags:
   -
     name: Company
     description: "Resource 'Company' operations."
+  -
+    name: AdminCompany
+    description: "Resource 'AdminCompany' operations."
   -
     name: PostalAddress
     description: "Resource 'PostalAddress' operations."
