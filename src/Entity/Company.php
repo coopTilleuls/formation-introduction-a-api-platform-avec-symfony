@@ -8,6 +8,7 @@ use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\OpenApi\Model;
 use App\State\CompanyOwnerProcessor;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
@@ -21,7 +22,13 @@ use Symfony\Component\Serializer\Attribute\Groups;
     security: "is_granted('ROLE_USER')",
     operations: [
         new GetCollection(),
-        new Post(processor: CompanyOwnerProcessor::class),
+        new Post(
+            processor: CompanyOwnerProcessor::class,
+            openapi: new Model\Operation(
+                summary: 'Crée une entreprise',
+                description: 'L\'entreprise appartient à l\'utilisateur connecté.',
+            ),
+        ),
         new Get(security: "object.owner == user.getUserIdentifier()"),
         new Patch(security: "object.owner == user.getUserIdentifier()"),
         new Delete(security: "is_granted('ROLE_ADMIN')"),

@@ -58,8 +58,9 @@ class PostalAddress
     #[Assert\NotBlank]
     public string $streetAddress;
 
+    /** Code postal, sans espace. */
     #[ORM\Column(length: 10)]
-    #[ApiProperty(iris: ['https://schema.org/postalCode'])]
+    #[ApiProperty(iris: ['https://schema.org/postalCode'], example: '44000')]
     #[Groups(['address:read', 'address:write'])]
     #[Assert\NotBlank]
     public string $postalCode;

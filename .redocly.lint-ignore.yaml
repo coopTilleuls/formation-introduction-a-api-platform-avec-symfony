@@ -1,0 +1,7 @@
+# This file instructs Redocly's linter to ignore the rules contained for specific parts of your API.
+# See https://redocly.com/docs/cli/ for more information.
+openapi.yaml:
+  struct:
+    - '#/paths/~1auth/post/requestBody/content/application~1json/schema/properties/email/nullable'
+    - '#/paths/~1auth/post/requestBody/content/application~1json/schema/properties/password/nullable'
+    - '#/paths/~1auth/post/responses/200/content/application~1json/schema/properties/token/nullable'
