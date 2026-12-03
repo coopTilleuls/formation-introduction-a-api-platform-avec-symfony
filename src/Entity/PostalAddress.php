@@ -9,10 +9,13 @@ use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use Doctrine\ORM\Mapping as ORM;
+use Symfony\Component\Serializer\Attribute\Groups;
 
 #[ORM\Entity]
 #[ApiResource(
     types: ['https://schema.org/PostalAddress'],
+    normalizationContext: ['groups' => ['address:read']],
+    denormalizationContext: ['groups' => ['address:write']],
     operations: [
         new GetCollection(),
         new GetCollection(
@@ -27,17 +30,25 @@ use Doctrine\ORM\Mapping as ORM;
 class PostalAddress
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
+    #[Groups(['address:read'])]
     public ?int $id = null;
 
     #[ORM\Column(length: 255)]
     #[ApiProperty(iris: ['https://schema.org/streetAddress'])]
+    #[Groups(['address:read', 'address:write', 'company:read'])]
     public string $streetAddress;
 
     #[ORM\Column(length: 10)]
     #[ApiProperty(iris: ['https://schema.org/postalCode'])]
+    #[Groups(['address:read', 'address:write'])]
     public string $postalCode;
 
     #[ORM\Column(length: 2)]
     #[ApiProperty(iris: ['https://schema.org/addressCountry'])]
+    #[Groups(['address:read', 'address:write'])]
     public string $addressCountry;
+
+    #[ORM\ManyToOne(inversedBy: 'addresses')]
+    #[Groups(['address:read', 'address:write'])]
+    public ?Company $company = null;
 }
