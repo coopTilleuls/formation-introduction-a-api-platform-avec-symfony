@@ -24,6 +24,8 @@ use Symfony\Component\Validator\Constraints as Assert;
     normalizationContext: ['groups' => ['address:read']],
     denormalizationContext: ['groups' => ['address:write']],
     order: ['postalCode' => 'ASC'],
+    paginationClientItemsPerPage: true,
+    paginationMaximumItemsPerPage: 50,
     operations: [
         new GetCollection(parameters: [
             'addressCountry' => new QueryParameter(filter: new ExactFilter()),
