@@ -16,7 +16,8 @@ final class OwnedCompaniesExtension implements QueryCollectionExtensionInterface
     public function applyToCollection(QueryBuilder $queryBuilder, QueryNameGeneratorInterface $queryNameGenerator,
         string $resourceClass, ?Operation $operation = null, array $context = []): void
     {
-        if (Company::class !== $resourceClass || $this->security->isGranted('ROLE_ADMIN')) {
+        // $operation->getClass() : l'annuaire (CompanyCard) lit aussi des Company, mais reste public
+        if (Company::class !== $operation?->getClass() || $this->security->isGranted('ROLE_ADMIN')) {
             return;
         }
 
