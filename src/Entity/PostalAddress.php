@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
+use Symfony\Component\Validator\Constraints as Assert;
 
 #[ORM\Entity]
 #[ApiResource(
@@ -36,16 +37,19 @@ class PostalAddress
     #[ORM\Column(length: 255)]
     #[ApiProperty(iris: ['https://schema.org/streetAddress'])]
     #[Groups(['address:read', 'address:write', 'company:read'])]
+    #[Assert\NotBlank]
     public string $streetAddress;
 
     #[ORM\Column(length: 10)]
     #[ApiProperty(iris: ['https://schema.org/postalCode'])]
     #[Groups(['address:read', 'address:write'])]
+    #[Assert\NotBlank]
     public string $postalCode;
 
     #[ORM\Column(length: 2)]
     #[ApiProperty(iris: ['https://schema.org/addressCountry'])]
     #[Groups(['address:read', 'address:write'])]
+    #[Assert\Country]
     public string $addressCountry;
 
     #[ORM\ManyToOne(inversedBy: 'addresses')]

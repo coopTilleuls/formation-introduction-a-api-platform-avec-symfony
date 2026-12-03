@@ -23,7 +23,7 @@ class Company
     #[Groups(['company:read', 'company:write'])]
     public string $name;
 
-    #[ORM\Column(length: 20)]
+    #[ORM\Column(length: 20, unique: true)]
     #[Groups(['company:read', 'company:write'])]
     public string $vatId;
 
