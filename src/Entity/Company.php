@@ -3,6 +3,11 @@
 namespace App\Entity;
 
 use ApiPlatform\Metadata\ApiResource;
+use ApiPlatform\Metadata\Delete;
+use ApiPlatform\Metadata\Get;
+use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Patch;
+use ApiPlatform\Metadata\Post;
 use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
@@ -12,6 +17,14 @@ use Symfony\Component\Serializer\Attribute\Groups;
 #[ApiResource(
     normalizationContext: ['groups' => ['company:read']],
     denormalizationContext: ['groups' => ['company:write']],
+    security: "is_granted('ROLE_USER')",
+    operations: [
+        new GetCollection(),
+        new Post(),
+        new Get(security: "object.owner == user.getUserIdentifier()"),
+        new Patch(security: "object.owner == user.getUserIdentifier()"),
+        new Delete(security: "is_granted('ROLE_ADMIN')"),
+    ],
 )]
 class Company
 {
@@ -31,6 +44,11 @@ class Company
     #[ORM\OneToMany(targetEntity: PostalAddress::class, mappedBy: 'company')]
     #[Groups(['company:read'])]
     public Collection $addresses;
+
+    // L'e-mail du propriétaire
+    #[ORM\Column(length: 180, nullable: true)]
+    #[Groups(['company:read', 'company:write'])]
+    public ?string $owner = null;
 
     public function __construct()
     {
