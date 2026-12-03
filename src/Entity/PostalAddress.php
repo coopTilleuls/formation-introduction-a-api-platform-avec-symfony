@@ -2,12 +2,18 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Doctrine\Orm\Filter\ExactFilter;
+use ApiPlatform\Doctrine\Orm\Filter\IriFilter;
+use ApiPlatform\Doctrine\Orm\Filter\PartialSearchFilter;
+use ApiPlatform\Doctrine\Orm\Filter\SortFilter;
 use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
+use ApiPlatform\Metadata\QueryParameter;
+use App\Filter\AddressSearchFilter;
 use Doctrine\ORM\Mapping as ORM;
 use Symfony\Component\Serializer\Attribute\Groups;
 use Symfony\Component\Validator\Constraints as Assert;
@@ -17,8 +23,18 @@ use Symfony\Component\Validator\Constraints as Assert;
     types: ['https://schema.org/PostalAddress'],
     normalizationContext: ['groups' => ['address:read']],
     denormalizationContext: ['groups' => ['address:write']],
+    order: ['postalCode' => 'ASC'],
     operations: [
-        new GetCollection(),
+        new GetCollection(parameters: [
+            'addressCountry' => new QueryParameter(filter: new ExactFilter()),
+            'streetAddress' => new QueryParameter(filter: new PartialSearchFilter()),
+            'company' => new QueryParameter(filter: new IriFilter()),
+            'order[:property]' => new QueryParameter(
+                filter: new SortFilter(),
+                properties: ['postalCode', 'streetAddress'],
+            ),
+            'q' => new QueryParameter(filter: new AddressSearchFilter()),
+        ]),
         new GetCollection(
             uriTemplate: '/postal_addresses/latest',
             paginationItemsPerPage: 5,
