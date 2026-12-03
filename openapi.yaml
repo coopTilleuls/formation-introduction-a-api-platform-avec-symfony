@@ -461,6 +461,285 @@ paths:
             schema:
               $ref: '#/components/schemas/Company-company.write.jsonMergePatch'
         required: true
+  /contacts:
+    get:
+      operationId: api_contacts_get_collection
+      tags:
+        - Contact
+      responses:
+        '200':
+          description: 'Contact collection'
+          content:
+            application/ld+json:
+              schema:
+                type: object
+                description: 'Contact.jsonld-contact.read collection.'
+                allOf:
+                  - { $ref: '#/components/schemas/HydraCollectionBaseSchema' }
+                  - { type: object, required: [member], properties: { member: { type: array, items: { $ref: '#/components/schemas/Contact.jsonld-contact.read' } } } }
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/Contact-contact.read'
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Retrieves the collection of Contact resources.'
+      description: 'Retrieves the collection of Contact resources.'
+      parameters:
+        -
+          name: page
+          in: query
+          description: 'The collection page number'
+          required: false
+          deprecated: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+          style: form
+          explode: true
+        -
+          name: company
+          in: query
+          description: 'Contact company'
+          required: false
+          deprecated: false
+          schema:
+            type: string
+          style: form
+          explode: true
+        -
+          name: 'company[]'
+          in: query
+          description: 'Contact company'
+          required: false
+          deprecated: false
+          schema:
+            type: array
+            items:
+              type: string
+          style: deepObject
+          explode: true
+    post:
+      operationId: api_contacts_post
+      tags:
+        - Contact
+      responses:
+        '201':
+          description: 'Contact resource created'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Contact.jsonld-contact.read'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact-contact.read'
+          links: {}
+        '400':
+          description: 'Invalid input'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+        '422':
+          description: 'An error occurred'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation'
+          links: {}
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Creates a Contact resource.'
+      description: 'Creates a Contact resource.'
+      parameters: []
+      requestBody:
+        description: 'The new Contact resource'
+        content:
+          application/ld+json:
+            schema:
+              $ref: '#/components/schemas/Contact-contact.write'
+          application/json:
+            schema:
+              $ref: '#/components/schemas/Contact-contact.write'
+        required: true
+  '/contacts/{id}':
+    get:
+      operationId: api_contacts_id_get
+      tags:
+        - Contact
+      responses:
+        '200':
+          description: 'Contact resource'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Contact.jsonld-contact.read'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact-contact.read'
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+        '404':
+          description: 'Not found'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Retrieves a Contact resource.'
+      description: 'Retrieves a Contact resource.'
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Contact identifier'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+    patch:
+      operationId: api_contacts_id_patch
+      tags:
+        - Contact
+      responses:
+        '200':
+          description: 'Contact resource updated'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Contact.jsonld-contact.read'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Contact-contact.read'
+          links: {}
+        '400':
+          description: 'Invalid input'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+        '422':
+          description: 'An error occurred'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ConstraintViolation'
+          links: {}
+        '403':
+          description: Forbidden
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+        '404':
+          description: 'Not found'
+          content:
+            application/ld+json:
+              schema:
+                $ref: '#/components/schemas/Error.jsonld'
+            application/problem+json:
+              schema:
+                $ref: '#/components/schemas/Error'
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Error'
+          links: {}
+      summary: 'Updates the Contact resource.'
+      description: 'Updates the Contact resource.'
+      parameters:
+        -
+          name: id
+          in: path
+          description: 'Contact identifier'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+      requestBody:
+        description: 'The updated Contact resource'
+        content:
+          application/merge-patch+json:
+            schema:
+              $ref: '#/components/schemas/Contact-contact.write.jsonMergePatch'
+        required: true
   /directories:
     get:
       operationId: api_directories_get_collection
@@ -1239,6 +1518,100 @@ components:
                 - string
                 - 'null'
       description: 'Unprocessable entity'
+    Contact-contact.read:
+      type: object
+      externalDocs:
+        url: 'https://schema.org/Person'
+      properties:
+        id:
+          readOnly: true
+          type: integer
+        name:
+          maxLength: 255
+          type: string
+        email:
+          format: email
+          maxLength: 180
+          externalDocs:
+            url: 'https://schema.org/email'
+          type: string
+        company:
+          type: string
+          format: iri-reference
+          example: 'https://example.com/'
+      required:
+        - name
+        - email
+        - company
+    Contact-contact.write:
+      type: object
+      externalDocs:
+        url: 'https://schema.org/Person'
+      required:
+        - name
+        - email
+        - company
+      properties:
+        name:
+          maxLength: 255
+          type: string
+        email:
+          format: email
+          maxLength: 180
+          externalDocs:
+            url: 'https://schema.org/email'
+          type: string
+        company:
+          type: string
+          format: iri-reference
+          example: 'https://example.com/'
+    Contact-contact.write.jsonMergePatch:
+      type: object
+      externalDocs:
+        url: 'https://schema.org/Person'
+      properties:
+        name:
+          maxLength: 255
+          type: string
+        email:
+          format: email
+          maxLength: 180
+          externalDocs:
+            url: 'https://schema.org/email'
+          type: string
+        company:
+          type: string
+          format: iri-reference
+          example: 'https://example.com/'
+    Contact.jsonld-contact.read:
+      allOf:
+        -
+          $ref: '#/components/schemas/HydraItemBaseSchema'
+        -
+          type: object
+          externalDocs:
+            url: 'https://schema.org/Person'
+          properties:
+            id:
+              readOnly: true
+              type: integer
+            name:
+              maxLength: 255
+              type: string
+            email:
+              format: email
+              maxLength: 180
+              externalDocs:
+                url: 'https://schema.org/email'
+              type: string
+            company:
+              type: string
+              format: iri-reference
+              example: 'https://example.com/'
+          required:
+            - name
+            - email
+            - company
     Directory:
       type: object
       properties:
@@ -1614,6 +1987,9 @@ tags:
   -
     name: AdminCompany
     description: "Resource 'AdminCompany' operations."
+  -
+    name: Contact
+    description: "Resource 'Contact' operations."
   -
     name: PostalAddress
     description: "Resource 'PostalAddress' operations."
