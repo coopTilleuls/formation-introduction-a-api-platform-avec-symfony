@@ -10,6 +10,7 @@ use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Get;
 use ApiPlatform\Metadata\GetCollection;
+use ApiPlatform\Metadata\Link;
 use ApiPlatform\Metadata\Patch;
 use ApiPlatform\Metadata\Post;
 use ApiPlatform\Metadata\QueryParameter;
@@ -46,6 +47,14 @@ use Symfony\Component\Validator\Constraints as Assert;
         new Patch(),
     ],
 )]
+#[ApiResource(
+    uriTemplate: '/companies/{companyId}/addresses',
+    uriVariables: [
+        'companyId' => new Link(fromClass: Company::class, toProperty: 'company'),
+    ],
+    normalizationContext: ['groups' => ['address:read']],
+    operations: [new GetCollection()],
+)]
 class PostalAddress
 {
     #[ORM\Id, ORM\GeneratedValue, ORM\Column]
@@ -54,7 +63,7 @@ class PostalAddress
 
     #[ORM\Column(length: 255)]
     #[ApiProperty(iris: ['https://schema.org/streetAddress'])]
-    #[Groups(['address:read', 'address:write', 'company:read'])]
+    #[Groups(['address:read', 'address:write'])]
     #[Assert\NotBlank]
     public string $streetAddress;
 

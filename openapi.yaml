@@ -843,6 +843,52 @@ paths:
             schema:
               $ref: '#/components/schemas/PostalAddress-address.write.jsonMergePatch'
         required: true
+  '/companies/{companyId}/addresses':
+    get:
+      operationId: api_companies_companyIdaddresses_get_collection
+      tags:
+        - PostalAddress2
+      responses:
+        '200':
+          description: 'PostalAddress2 collection'
+          content:
+            application/ld+json:
+              schema:
+                type: object
+                description: 'PostalAddress2.jsonld-address.read collection.'
+                allOf:
+                  - { $ref: '#/components/schemas/HydraCollectionBaseSchema' }
+                  - { type: object, required: [member], properties: { member: { type: array, items: { $ref: '#/components/schemas/PostalAddress2.jsonld-address.read' } } } }
+            application/json:
+              schema:
+                type: array
+                items:
+                  $ref: '#/components/schemas/PostalAddress2-address.read'
+      summary: 'Retrieves the collection of PostalAddress2 resources.'
+      description: 'Retrieves the collection of PostalAddress2 resources.'
+      parameters:
+        -
+          name: companyId
+          in: path
+          description: 'Company identifier'
+          required: true
+          deprecated: false
+          schema:
+            type: string
+          style: simple
+          explode: false
+        -
+          name: page
+          in: query
+          description: 'The collection page number'
+          required: false
+          deprecated: false
+          schema:
+            type: integer
+            default: 1
+            minimum: 1
+          style: form
+          explode: true
 components:
   schemas:
     AddressSuggestion:
@@ -880,9 +926,10 @@ components:
           maxLength: 20
           type: string
         addresses:
-          type: array
-          items:
-            $ref: '#/components/schemas/PostalAddress-company.read'
+          readOnly: true
+          type: string
+          format: iri-reference
+          example: 'https://example.com/'
         owner:
           maxLength: 180
           type:
@@ -930,9 +977,10 @@ components:
               maxLength: 20
               type: string
             addresses:
-              type: array
-              items:
-                $ref: '#/components/schemas/PostalAddress.jsonld-company.read'
+              readOnly: true
+              type: string
+              format: iri-reference
+              example: 'https://example.com/'
             owner:
               maxLength: 180
               type:
@@ -1290,16 +1338,6 @@ components:
             - 'null'
           format: iri-reference
           example: 'https://example.com/'
-    PostalAddress-company.read:
-      type: object
-      externalDocs:
-        url: 'https://schema.org/PostalAddress'
-      required:
-        - streetAddress
-      properties:
-        streetAddress:
-          maxLength: 255
-          type: string
     PostalAddress.jsonld-address.read:
       allOf:
         -
@@ -1333,20 +1371,64 @@ components:
             - streetAddress
             - postalCode
             - addressCountry
-    PostalAddress.jsonld-company.read:
+    PostalAddress2-address.read:
+      type: object
+      properties:
+        id:
+          readOnly: true
+          type: integer
+        streetAddress:
+          maxLength: 255
+          type: string
+        postalCode:
+          maxLength: 10
+          description: 'Code postal, sans espace.'
+          example: '44000'
+          type: string
+        addressCountry:
+          maxLength: 2
+          type: string
+        company:
+          type:
+            - string
+            - 'null'
+          format: iri-reference
+          example: 'https://example.com/'
+      required:
+        - streetAddress
+        - postalCode
+        - addressCountry
+    PostalAddress2.jsonld-address.read:
       allOf:
         -
           $ref: '#/components/schemas/HydraItemBaseSchema'
         -
           type: object
-          externalDocs:
-            url: 'https://schema.org/PostalAddress'
-          required:
-            - streetAddress
           properties:
+            id:
+              readOnly: true
+              type: integer
             streetAddress:
               maxLength: 255
               type: string
+            postalCode:
+              maxLength: 10
+              description: 'Code postal, sans espace.'
+              example: '44000'
+              type: string
+            addressCountry:
+              maxLength: 2
+              type: string
+            company:
+              type:
+                - string
+                - 'null'
+              format: iri-reference
+              example: 'https://example.com/'
+          required:
+            - streetAddress
+            - postalCode
+            - addressCountry
   responses: {}
   parameters: {}
   examples: {}
@@ -1373,4 +1455,7 @@ tags:
   -
     name: PostalAddress
     description: "Resource 'PostalAddress' operations."
+  -
+    name: PostalAddress2
+    description: "Resource 'PostalAddress2' operations."
 webhooks: {}

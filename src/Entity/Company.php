@@ -2,6 +2,7 @@
 
 namespace App\Entity;
 
+use ApiPlatform\Metadata\ApiProperty;
 use ApiPlatform\Metadata\ApiResource;
 use ApiPlatform\Metadata\Delete;
 use ApiPlatform\Metadata\Get;
@@ -51,6 +52,7 @@ class Company
     /** @var Collection<int, PostalAddress> */
     #[ORM\OneToMany(targetEntity: PostalAddress::class, mappedBy: 'company')]
     #[Groups(['company:read'])]
+    #[ApiProperty(uriTemplate: '/companies/{companyId}/addresses')]
     public Collection $addresses;
 
     // L'e-mail du propriétaire
